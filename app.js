@@ -327,7 +327,7 @@ V.cfg=()=>{
    ${[1,2,3,4].map(i=>`<label>${LV[i].i} ${LV[i].n} (%)<input type="number" min="1" max="100" value="${L[i-1]}" data-lv="${i-1}"></label>`).join('')}</div>
    <p>${esc(mName(mk(today())))}: referencia ${maxMonth(S.g,mk(today()))} p → ${th(S.g,mk(today())).map((v,i)=>`${LV[i+1].i} ${LV[i+1].n} ${v} p`).join(' · ')}</p><p class="mut">Si un mes tiene festivos, puedes bajar los porcentajes. Por debajo del primer nivel: 🌱 Principiante.</p></div>
   <div class="card" data-col="1"><h3>Alumnos (${D.students.length})</h3><div class="stl">${st||'<p class="mut">Sin alumnos todavía.</p>'}</div>
-   <form id="addf" class="row" style="margin-top:12px"><input type="number" id="addn" min="1" max="999" value="${nextN}" aria-label="Número de lista" style="width:76px"><input type="text" id="addname" maxlength="40" placeholder="Nombre" aria-label="Nombre del nuevo alumno" style="flex:1 1 200px"><button class="ok" type="submit">Añadir</button></form></div>
+   <form id="addf" class="row" style="margin-top:12px"><input type="number" id="addn" min="1" max="999" value="${nextN}" aria-label="Número de lista" style="width:76px"><input type="text" id="addname" maxlength="40" placeholder="Nombre" aria-label="Nombre del nuevo alumno" style="flex:1 1 200px"><button class="ok" type="submit">Añadir</button></form><button data-a="bulk" style="margin-top:8px">Añadir varios de golpe</button></div>
   <div class="card"><h3>Acceso de profesores</h3><p>Has entrado como <b>${esc(USER?.email||'')}</b>. <button data-a="logout">Salir</button></p>
    ${isAdmin()?`<p class="mut">Solo pueden entrar estas cuentas @${DOMINIO}, además de la tuya (administración). Todos ven y editan los mismos datos.</p>
    <div class="stl">${PROFES.length?PROFES.map(e=>`<div class="row"><span style="flex:1">${esc(e)}</span><button data-a="delprofe" data-e="${esc(e)}">Quitar</button></div>`).join(''):'<p class="mut">Todavía no has añadido a nadie.</p>'}</div>
@@ -483,6 +483,13 @@ const HELP={es:[
 A.help=()=>{const ca=I18?.lang()==='ca',H=HELP[ca?'ca':'es'];
   modal(`<div data-noi18n><h3>${ca?'Com funciona?':'¿Cómo funciona?'}</h3>${H.map(([t,x])=>`<details class="hlp"><summary>${esc(t)}</summary><p>${esc(x)}</p></details>`).join('')}<div class="row" style="justify-content:flex-end;margin-top:14px"><button data-a="mclose">${ca?'Tancar':'Cerrar'}</button></div></div>`)};
 A.lang=b=>{I18?.set(b.dataset.l);savePrefs()};
+// Añadir varios alumnos de golpe: uno por línea; se numeran detrás de los que ya hay y no se repiten nombres
+A.bulk=()=>modal(`<h3>Añadir alumnos de golpe</h3><p class="mut">Escribe o pega un alumno por línea (por ejemplo, copiados de una lista o de Excel). Se numeran por orden detrás de los que ya hay. Los nombres repetidos no se añaden.</p><textarea id="btxt" spellcheck="false" placeholder="Nombre y apellido"></textarea><div class="row" style="justify-content:flex-end;margin-top:10px"><button data-a="mclose">Cancelar</button><button class="ok" data-a="bulkok">Añadir alumnos</button></div>`);
+A.bulkok=()=>{const D=G(),have=new Set(D.students.map(s=>s.name.toLowerCase()));let n=D.students.reduce((m,s)=>Math.max(m,s.n),0),k=0,rep=0;
+  for(const line of String($('#btxt')?.value||'').split(/\r?\n/)){const name=cleanName(line.replace(/^\s*\d+\s*[.)\-:\t]?\s*/,'').replace(/\t+/g,' '));if(!name)continue;
+    if(have.has(name.toLowerCase())){rep++;continue}if(D.students.length>=200)break;have.add(name.toLowerCase());D.students.push({id:'s'+Math.random().toString(36).slice(2,10),n:++n,name,demo:false});k++}
+  if(!k){toast(rep?'Esos alumnos ya estaban':'Escribe al menos un nombre');return}closeModal();save();render();toast(k===1?'Añadido 1 alumno':'Añadidos '+k+' alumnos')};
+
 // Ajustes en tres columnas: cada tarjeta lleva data-col (1, 2 o 3); las demás quedan debajo, a todo el ancho
 function cfgCols(){const m=$('#main'),h=m.querySelector('h2');if(!h)return;const w=document.createElement('div');w.className='cfg3';
   for(const c of[1,2,3]){const col=document.createElement('div');col.className='cfgc';m.querySelectorAll(`.card[data-col="${c}"]`).forEach(e=>col.appendChild(e));w.appendChild(col)}
