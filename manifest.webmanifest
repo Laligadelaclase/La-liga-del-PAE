@@ -1,0 +1,16 @@
+{
+  "name": "Liga PAE",
+  "short_name": "Liga PAE",
+  "description": "Liga de puntos del programa PAE para 5è y 6è",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f3d1e",
+  "theme_color": "#1f7a3a",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
