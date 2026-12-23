@@ -145,6 +145,8 @@ button:disabled{opacity:.45;cursor:default}
 .ttlr{gap:12px}.helpb{min-height:38px;font-size:15px}
 .cfg3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}.cfg3 .cfgc>.card{margin-bottom:16px}.cfgb>.card{margin-bottom:16px}.cfg3 .cfgg{grid-template-columns:1fr 1fr}.cfg3 .stl .row{flex-wrap:nowrap}.cfg3 .stl .row input[type=text]{flex:1 1 auto;width:0}.cfg3 .stl .row input[type=number]{width:60px}
 @media (max-width:1000px){.cfg3{grid-template-columns:1fr}}
+.cfgm{column-count:3;column-gap:16px}.cfgm>.card{break-inside:avoid;display:inline-block;width:100%;margin:0 0 16px}.cfgm .cfgg{grid-template-columns:1fr 1fr}.cfgm .stl .row{flex-wrap:nowrap}.cfgm .stl .row input[type=text]{flex:1 1 auto;width:0}.cfgm .stl .row input[type=number]{width:60px}
+@media (max-width:1100px){.cfgm{column-count:2}}@media (max-width:700px){.cfgm{column-count:1}}
 .card.mini{padding:10px 14px;font-size:14px;opacity:.9}.card.mini h3{font-size:17px}.card.mini button{min-height:36px;font-size:15px}
 .prz{border-left:6px solid var(--acc);padding:10px 14px}
 .hlp{border:1px solid var(--line);border-radius:10px;padding:0 12px;margin:6px 0}.hlp summary{cursor:pointer;font-weight:700;padding:10px 0;font-family:'Barlow Condensed',sans-serif;font-size:19px}.hlp p{margin:0 0 12px}
@@ -163,7 +165,7 @@ button:disabled{opacity:.45;cursor:default}
 <div id="proj" hidden></div>
 <div id="toast" hidden></div>
 
-<script src="i18n.js"></script>
-<script type="module" src="app.js"></script>
+<script src="i18n.js?v=14"></script>
+<script type="module" src="app.js?v=14"></script>
 </body>
 </html>

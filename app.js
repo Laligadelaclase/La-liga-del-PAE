@@ -491,9 +491,8 @@ A.bulkok=()=>{const D=G(),have=new Set(D.students.map(s=>s.name.toLowerCase()));
   if(!k){toast(rep?'Esos alumnos ya estaban':'Escribe al menos un nombre');return}closeModal();save();render();toast(k===1?'Añadido 1 alumno':'Añadidos '+k+' alumnos')};
 
 // Ajustes en tres columnas: cada tarjeta lleva data-col (1, 2 o 3); las demás quedan debajo, a todo el ancho
-function cfgCols(){const m=$('#main'),h=m.querySelector('h2');if(!h)return;const w=document.createElement('div');w.className='cfg3';
-  for(const c of[1,2,3]){const col=document.createElement('div');col.className='cfgc';m.querySelectorAll(`.card[data-col="${c}"]`).forEach(e=>col.appendChild(e));w.appendChild(col)}
-  h.after(w);const rest=[...m.querySelectorAll(':scope > .card')];if(rest.length){const r=document.createElement('div');r.className='cfg3 cfgb';rest.forEach(e=>r.appendChild(e));w.after(r)}}
+function cfgCols(){const m=$('#main'),h=m.querySelector('h2');if(!h)return;const w=document.createElement('div');w.className='cfgm';
+  const k=e=>+(e.dataset.col||9);[...m.querySelectorAll(':scope > .card')].sort((a,b)=>k(a)-k(b)).forEach(e=>w.appendChild(e));h.after(w)}
 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const f=A[b.dataset.a];if(f){e.preventDefault();f(b,e)}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#mb').hidden)closeModal();else if(S.proj.on&&!document.fullscreenElement)A.unproj()}});
